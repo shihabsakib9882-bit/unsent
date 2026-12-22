@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="যা বলতে চেয়েছিলে, কিন্তু বলা হয়নি। লেখো, ছেড়ে দাও, শব্দগুলো তারা হয়ে যাবে। কিছুই সেভ হয় না।">
+<meta name="theme-color" content="#151a36">
+<meta property="og:title" content="Unsent">
+<meta property="og:description" content="Write what you never sent. Let it go. Watch the words become stars. Nothing is saved.">
+<meta property="og:type" content="website">
+<!-- TODO: og:image (1200x630) and og:url once the domain is set -->
+<title>Unsent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Tiro+Bangla:ital@0;1&display=swap">
+<style>
+/* Layout: one dawn sky, full screen. Words are written low near the horizon and rise as stars into the dark upper sky. Single committed look. */
+:root{
+  --sky-top:#151a36;
+  --sky-mid:#3d3561;
+  --sky-rose:#a77891;
+  --sky-peach:#efc3aa;
+  --ink:#fff4ee;
+  --ink-soft:rgba(255,244,238,.72);
+  --ink-faint:rgba(255,244,238,.48);
+  --veil:rgba(24,22,48,.42);
+  --veil-line:rgba(255,226,214,.22);
+  --glow:#ffd9c2;
+  --font-display:"Instrument Serif","Tiro Bangla",Georgia,serif;
+  --font-letter:"Tiro Bangla","Instrument Serif",Georgia,serif;
+  --font-ui:"Hind Siliguri",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--sky-top);
+  color:var(--ink);
+  font-family:var(--font-ui);
+  font-size:15px;
+  overflow:hidden;
+}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.wrap{
+  position:relative;z-index:1;
+  height:100%;
+  box-sizing:border-box;
+  padding-inline:16px;
+  padding-block:20px 24px;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  max-width:660px;
+  margin-inline:auto;
+}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.count{font-size:13px;color:var(--ink-faint);letter-spacing:.04em;font-variant-numeric:tabular-nums;min-height:1.2em}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--veil);border:1px solid var(--veil-line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lang button{
+  font:inherit;font-size:13px;color:var(--ink-soft);
+  background:transparent;border:0;border-radius:999px;
+  padding:5px 12px;cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:rgba(255,226,214,.18);color:var(--ink)}
+.lang button:focus-visible,.release:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+.center{display:flex;flex-direction:column;justify-content:flex-end;gap:18px;min-height:0;padding-bottom:4vh}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin:0}
+h1{
+  font-family:var(--font-display);font-weight:400;font-style:italic;
+  font-size:clamp(44px,9vw,72px);line-height:1;margin:6px 0 0;
+  text-wrap:balance;letter-spacing:-.01em;
+}
+html[lang="bn"] h1{font-family:var(--font-letter);font-style:normal;font-size:clamp(38px,8vw,60px);line-height:1.2}
+.lede{margin:0;max-width:52ch;color:var(--ink-soft);line-height:1.65;font-weight:300;font-size:15.5px}
+
+.letter{
+  background:var(--veil);
+  border:1px solid var(--veil-line);
+  border-radius:14px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:18px 18px 14px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:opacity .6s ease;
+}
+#msg{
+  font-family:var(--font-letter);
+  font-size:19px;line-height:1.75;
+  color:var(--ink);
+  background:transparent;border:0;outline:0;resize:none;
+  width:100%;box-sizing:border-box;padding:0;margin:0;
+  height:clamp(120px,24vh,220px);
+  caret-color:var(--glow);
+}
+#msg::placeholder{color:var(--ink-faint);font-style:italic}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--veil-line);padding-top:12px}
+.hint{font-size:12.5px;color:var(--ink-faint)}
+.release{
+  font:inherit;font-size:15px;font-weight:500;
+  color:#2a1f33;
+  background:linear-gradient(180deg,#ffe4d3,#f3bfa6);
+  border:0;border-radius:999px;padding:10px 22px;cursor:pointer;
+  box-shadow:0 0 24px rgba(255,210,180,.35);
+  transition:transform .2s ease,box-shadow .2s ease,opacity .3s ease;
+}
+.release:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 0 34px rgba(255,210,180,.55)}
+.release:disabled{opacity:.4;cursor:default;box-shadow:none}
+.after{
+  font-family:var(--font-letter);font-style:italic;
+  color:var(--ink);font-size:17px;margin:0;min-height:1.6em;
+  opacity:0;transition:opacity 1.2s ease;text-align:center;
+}
+.after.show{opacity:1}
+.foot{font-size:12.5px;color:var(--ink-faint);text-align:center;margin:0;line-height:1.6}
+
+.mirror{position:fixed;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:break-word;word-wrap:break-word;overflow:hidden}
+
+@media (max-width:480px){
+  #msg{font-size:17px}
+  .hint{display:none}
+  .release{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .letter,.after,.release{transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="top">
+    <span class="count" id="count" aria-live="polite"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="bn">বাংলা</button>
+      <button type="button" data-lang="bl">Banglish</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+
+  <div class="center">
+    <div>
+      <p class="eyebrow" data-t="eyebrow"></p>
+      <h1 data-t="title"></h1>
+    </div>
+    <p class="lede" data-t="lede"></p>
+
+    <div class="letter" id="letter">
+      <label for="msg" class="eyebrow" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="title"></label>
+      <textarea id="msg" spellcheck="false" autocomplete="off"></textarea>
+      <div class="row">
+        <span class="hint" data-t="hint"></span>
+        <button type="button" class="release" id="release" disabled data-t="button"></button>
+      </div>
+    </div>
+    <p class="after" id="after" aria-live="polite"></p>
+  </div>
+
+  <p class="foot" data-t="privacy"></p>
+</div>
+
+<script>
+(function(){
+  /* ---------- copy ---------- */
+  const bnDigits = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const T = {
+    bn:{
+      eyebrow:'একটা না পাঠানো চিঠি',
+      title:'না পাঠানো',
+      lede:'যা বলতে চেয়েছিলে, কিন্তু বলা হয়নি। এখানে লেখো। ছেড়ে দিলে কথাগুলো তারা হয়ে আকাশে উঠে যাবে।',
+      placeholder:'যাকে খুশি লেখো, অথবা কাউকেই না…',
+      button:'ছেড়ে দাও',
+      hint:'Ctrl + Enter চাপলেও ছেড়ে দেওয়া যায়',
+      privacy:'কিছুই সেভ হয় না। কেউ পড়ে না। পেজ বন্ধ করলে আকাশও মুছে যায়।',
+      after:n=>`${bnDigits(n)}টা শব্দ এখন তারা।`,
+      count:n=>n?`আকাশে ${bnDigits(n)}টা তারা`:''
+    },
+    bl:{
+      eyebrow:'Ekta na pathano chithi',
+      title:'Unsent',
+      lede:'Ja bolte cheyechile, kintu bola hoyni. Ekhane lekho. Chhere dile kotha gulo tara hoye akashe uthe jabe.',
+      placeholder:'Jake khushi lekho, othoba kauke na…',
+      button:'Chhere dao',
+      hint:'Ctrl + Enter diye o chhere deya jay',
+      privacy:'Kichui save hoy na. Keu pore na. Page bondho korle akash o muche jay.',
+      after:n=>`${n} ta shobdo ekhon tara.`,
+      count:n=>n?`Akashe ${n} ta tara`:''
+    },
+    en:{
+      eyebrow:"A letter you won't send",
+      title:'Unsent',
+      lede:'The things you meant to say and never did. Write them here. Let go, and the words rise into the sky as stars.',
+      placeholder:'Write to anyone, or to no one…',
+      button:'Let it go',
+      hint:'Ctrl + Enter also lets it go',
+      privacy:'Nothing is saved. No one reads it. Close the page and the sky clears.',
+      after:n=>`${n} ${n===1?'word is a star':'words are stars'} now.`,
+      count:n=>n?`${n} ${n===1?'star':'stars'} in the sky`:''
+    }
+  };
+
+  const $ = s => document.querySelector(s);
+  const ta = $('#msg'), btn = $('#release'), after = $('#after'), countEl = $('#count'), letter = $('#letter');
+  let lang = 'bn';
+  try{ const s = localStorage.getItem('unsent-lang'); if(T[s]) lang = s; }catch(e){}
+
+  function applyLang(l){
+    lang = l;
+    try{ localStorage.setItem('unsent-lang', l); }catch(e){}
+    document.documentElement.lang = l==='bn'?'bn':'en';
+    document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent = T[l][el.dataset.t]; });
+    ta.placeholder = T[l].placeholder;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===l));
+    countEl.textContent = T[l].count(released);
+  }
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+
+  /* ---------- sky ---------- */
+  const cv = $('#sky'), ctx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,DPR=1;
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio||1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W*DPR; cv.height = H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resize(); addEventListener('resize', resize);
+
+  // star sprite
+  const sprite = document.createElement('canvas'); sprite.width = sprite.height = 64;
+  (function(){
+    const s = sprite.getContext('2d');
+    const g = s.createRadialGradient(32,32,0,32,32,32);
+    g.addColorStop(0,'rgba(255,250,244,1)');
+    g.addColorStop(.12,'rgba(255,236,222,.95)');
+    g.addColorStop(.35,'rgba(255,205,180,.28)');
+    g.addColorStop(1,'rgba(255,190,160,0)');
+    s.fillStyle = g; s.fillRect(0,0,64,64);
+  })();
+
+  // stars stored in fractions so they survive resizes
+  const stars = [];
+  for(let i=0;i<28;i++){
+    stars.push({fx:Math.random(), fy:Math.random()*.42, r:2+Math.random()*3, a:.18+Math.random()*.25, ph:Math.random()*6.28, sp:.4+Math.random()*.8, born:0});
+  }
+  const flying = [];
+  let released = 0;
+
+  function drawSky(t){
+    const g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#151a36');
+    g.addColorStop(.45,'#3d3561');
+    g.addColorStop(.78,'#a77891');
+    g.addColorStop(1,'#efc3aa');
+    ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+    // horizon glow grows a little with every word let go
+    const warmth = .25 + Math.min(released,240)/240*.45;
+    const hg = ctx.createRadialGradient(W*.5,H*1.05,0,W*.5,H*1.05,Math.max(W,H)*.75);
+    hg.addColorStop(0,`rgba(255,214,186,${warmth})`);
+    hg.addColorStop(.5,`rgba(240,170,160,${warmth*.35})`);
+    hg.addColorStop(1,'rgba(240,170,160,0)');
+    ctx.fillStyle = hg; ctx.fillRect(0,0,W,H);
+  }
+
+  function drawStar(x,y,r,a){
+    if(a<=0) return;
+    ctx.globalAlpha = Math.min(1,a);
+    const s = r*6;
+    ctx.drawImage(sprite, x-s/2, y-s/2, s, s);
+    ctx.globalAlpha = 1;
+  }
+
+  const ease = p => p<.5 ? 4*p*p*p : 1-Math.pow(-2*p+2,3)/2;
+  const clamp01 = v => Math.max(0,Math.min(1,v));
+  const smooth = v => { v = clamp01(v); return v*v*(3-2*v); };
+
+  function frame(now){
+    const t = now/1000;
+    drawSky(t);
+    for(const s of stars){
+      const tw = reduce ? 1 : .72 + .28*Math.sin(t*s.sp + s.ph);
+      const fade = s.born ? smooth((now - s.born)/900) : 1;
+      drawStar(s.fx*W, s.fy*H, s.r, s.a*tw*fade);
+    }
+    for(let i=flying.length-1;i>=0;i--){
+      const f = flying[i];
+      const p = clamp01((now - f.t0)/f.dur);
+      if(now < f.t0){
+        // waiting its turn: word still sits where it was written
+        ctx.font = f.font; ctx.fillStyle = 'rgba(255,244,238,1)'; ctx.textBaseline='middle'; ctx.textAlign='center';
+        ctx.fillText(f.text, f.x, f.y);
+        continue;
+      }
+      const e = ease(p);
+      const tx = f.fx*W, ty = f.fy*H;
+      const x = f.x + (tx-f.x)*e + Math.sin(p*Math.PI*2 + f.ph)*f.sway*(1-p);
+      const y = f.y + (ty-f.y)*e;
+      const ga = 1 - smooth(p/.62);
+      if(ga>0){
+        ctx.save();
+        ctx.translate(x,y);
+        const sc = 1 - .55*smooth(p/.62);
+        ctx.scale(sc,sc);
+        ctx.globalAlpha = ga;
+        ctx.font = f.font; ctx.textBaseline='middle'; ctx.textAlign='center';
+        ctx.shadowColor = 'rgba(255,210,180,.8)'; ctx.shadowBlur = 12*smooth(p/.3);
+        ctx.fillStyle = '#fff4ee';
+        ctx.fillText(f.text,0,0);
+        ctx.restore();
+      }
+      drawStar(x,y,f.r,smooth((p-.3)/.6));
+      if(p>=1){
+        stars.push({fx:f.fx, fy:f.fy, r:f.r, a:.75+Math.random()*.25, ph:Math.random()*6.28, sp:.5+Math.random(), born:0});
+        flying.splice(i,1);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------- release ---------- */
+  function measureWords(){
+    const cs = getComputedStyle(ta);
+    const r = ta.getBoundingClientRect();
+    const m = document.createElement('div');
+    m.className = 'mirror';
+    ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','paddingTop','paddingRight','paddingBottom','paddingLeft','boxSizing','textIndent'].forEach(k=>m.style[k]=cs[k]);
+    m.style.left = r.left+'px'; m.style.top = r.top+'px';
+    m.style.width = r.width+'px'; m.style.height = r.height+'px';
+    const out = [];
+    ta.value.split(/(\s+)/).forEach(tok=>{
+      if(!tok) return;
+      if(/^\s+$/.test(tok)){ m.appendChild(document.createTextNode(tok)); return; }
+      const sp = document.createElement('span'); sp.textContent = tok; m.appendChild(sp); out.push(sp);
+    });
+    document.body.appendChild(m);
+    m.scrollTop = ta.scrollTop;
+    const fontPx = parseFloat(cs.fontSize);
+    const res = out.map(sp=>{
+      const b = sp.getBoundingClientRect();
+      let y = b.top + b.height/2;
+      y = Math.max(r.top+fontPx*.6, Math.min(r.bottom-fontPx*.6, y));
+      return {text:sp.textContent, x:b.left + b.width/2, y};
+    });
+    m.remove();
+    return {words:res, font:`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`};
+  }
+
+  function release(){
+    if(!ta.value.trim()) return;
+    const {words, font} = measureWords();
+    const now = performance.now();
+    const gap = Math.min(70, 2400/Math.max(words.length,1));
+    words.forEach((w,i)=>{
+      flying.push({
+        text:w.text, x:w.x, y:w.y, font,
+        fx:.06 + Math.random()*.88,
+        fy:.04 + Math.random()*.40,
+        r:2.4+Math.random()*2.6,
+        ph:Math.random()*6.28,
+        sway:reduce?0:14+Math.random()*26,
+        t0: now + (reduce?0:i*gap),
+        dur: reduce?900:2600+Math.random()*1600
+      });
+    });
+    released += words.length;
+    const n = words.length;
+    ta.value = '';
+    btn.disabled = true;
+    letter.style.opacity = '.55';
+    const last = (reduce?0:(n-1)*gap) + (reduce?900:4200);
+    setTimeout(()=>{
+      letter.style.opacity = '';
+      countEl.textContent = T[lang].count(released);
+      after.textContent = T[lang].after(n);
+      after.classList.add('show');
+      setTimeout(()=>after.classList.remove('show'), 5200);
+      ta.focus({preventScroll:true});
+    }, last);
+  }
+
+  ta.addEventListener('input',()=>{ btn.disabled = !ta.value.trim(); });
+  ta.addEventListener('keydown',e=>{ if((e.ctrlKey||e.metaKey) && e.key==='Enter'){ e.preventDefault(); release(); } });
+  btn.addEventListener('click', release);
+
+  applyLang(lang);
+})();
+</script>
+</body>
+</html>
